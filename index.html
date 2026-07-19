@@ -20,7 +20,6 @@
             --card-bg: #ffffff;
             --tab-inactive: #f1f5f9;
             --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            --header-gradient: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
         }
 
         [data-theme="dark"] {
@@ -51,7 +50,6 @@
             margin: 0 auto;
         }
 
-        /* Top Bar with Theme Toggle */
         .top-bar {
             display: flex;
             justify-content: flex-end;
@@ -77,7 +75,6 @@
             transform: translateY(-1px);
         }
 
-        /* Modern Header */
         .header {
             text-align: center;
             margin-bottom: 2.5rem;
@@ -86,8 +83,6 @@
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
         }
 
         .header h1 {
@@ -104,7 +99,6 @@
             margin: 0 auto;
         }
 
-        /* Navigation Tabs */
         .tabs-container {
             display: flex;
             background: var(--tab-inactive);
@@ -138,7 +132,6 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
         }
 
-        /* Grid Layout */
         .board-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -173,7 +166,6 @@
             border-bottom: 2px solid var(--border);
         }
 
-        /* Premium Input Elements */
         .form-group {
             margin-bottom: 1.2rem;
         }
@@ -230,7 +222,6 @@
             box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
         }
 
-        /* Modernized Cards */
         .posts-list {
             display: flex;
             flex-direction: column;
@@ -240,7 +231,6 @@
             padding-left: 5px;
         }
 
-        /* Custom Scrollbar for posts list */
         .posts-list::-webkit-scrollbar {
             width: 6px;
         }
@@ -305,7 +295,6 @@
             font-size: 1rem;
         }
 
-        /* Action elements inside offers */
         .link-action-container {
             display: flex;
             justify-content: space-between;
@@ -350,7 +339,6 @@
             color: var(--danger);
         }
 
-        /* Protected Private Contact Button */
         .post-footer {
             padding-top: 1rem;
             border-top: 1px dashed var(--border);
@@ -391,30 +379,26 @@
 
 <div class="container">
     
-    <!-- Top Bar with Dark/Light Toggle -->
     <div class="top-bar">
-        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <button class="theme-toggle" id="themeToggle">
             <span id="themeIcon">🌙</span> <span id="themeText">מצב כהה</span>
         </button>
     </div>
 
-    <!-- Main Dynamic Header -->
     <header class="header">
         <h1 id="mainTitle">לוח בקשות והצעות קודים</h1>
         <p id="mainDesc">פלטפורמה קהילתית לשיתוף גישה, Guest Passes וקודים מיוחדים בין מפתחים.</p>
     </header>
 
-    <!-- Platform Selection Tabs -->
     <div class="tabs-container">
-        <button class="tab-btn active" id="tab-claude" onclick="switchPlatform('claude')">
+        <button class="tab-btn active" id="tab-claude">
             🤖 Claude Code Pro
         </button>
-        <button class="tab-btn" id="tab-gemini" onclick="switchPlatform('gemini')">
+        <button class="tab-btn" id="tab-gemini">
             ✨ Gemini Advanced / Pro
         </button>
     </div>
 
-    <!-- Active Board Grid -->
     <div class="board-grid">
         
         <!-- Column Left: Requests -->
@@ -424,7 +408,7 @@
                 <span id="requestSectionTitle">מחפשים מנוי לקלוד</span>
             </h2>
             
-            <form id="requestForm" onsubmit="handleRequestSubmit(event)">
+            <form id="requestForm">
                 <div class="form-group">
                     <label class="form-label" for="reqName">שם מלא / כינוי</label>
                     <input type="text" id="reqName" class="form-control" placeholder="ישראל ישראלי" required>
@@ -440,9 +424,7 @@
                 <button type="submit" class="btn-submit">פרסם בקשה ציבורית</button>
             </form>
 
-            <div class="posts-list" id="requestsList">
-                <!-- Requests will render dynamically here -->
-            </div>
+            <div class="posts-list" id="requestsList"></div>
         </section>
 
         <!-- Column Right: Offers -->
@@ -452,7 +434,7 @@
                 <span id="offerSectionTitle">קודים זמינים לחלוקה</span>
             </h2>
             
-            <form id="offerForm" onsubmit="handleOfferSubmit(event)">
+            <form id="offerForm">
                 <div class="form-group">
                     <label class="form-label" for="offerName">שם מעניק ההטבה</label>
                     <input type="text" id="offerName" class="form-control" placeholder="שם מפרסם ההצעה" required>
@@ -476,23 +458,20 @@
                 <button type="submit" class="btn-submit">פרסם הצעה לקהילה</button>
             </form>
 
-            <div class="posts-list" id="offersList">
-                <!-- Offers will render dynamically here -->
-            </div>
+            <div class="posts-list" id="offersList"></div>
         </section>
 
     </div>
 </div>
 
 <script>
-    // --- State & Storage Initialization ---
-    let currentPlatform = 'claude'; // 'claude' or 'gemini'
+    let currentPlatform = 'claude';
 
-    // Load initial structure or pull from localStorage
+    // Load structure from localStorage or fallback defaults
     let boardData = JSON.parse(localStorage.getItem('dev_board_data_2026')) || {
         claude: {
             requests: [
-                { id: 'req-1', name: 'יוסי כהן', email: 'yossi@example.com', desc: 'צריך גישה דחופה ל-Claude Code לטובת מודול קוד מורכב ב-C++ לפרויקט סוף סמסטר.', time: 'לפני שעה' }
+                { id: 'req-1', name: 'יוסי כהן', email: 'yossi@example.com', desc: 'צריך גישה דחופה ל-Claude Code לטובת מודול קוד מורכב לפרויקט סוף סמסטר.', time: 'לפני שעה' }
             ],
             offers: [
                 { id: 'off-1', name: 'מיכל רז', email: 'michal@example.com', link: 'https://claude.ai', quota: 3, desc: 'נשארו לי 3 הזמנות מנוי Pro שקיבלתי מהעבודה, תהנו!', time: 'לפני שעתיים' }
@@ -500,7 +479,7 @@
         },
         gemini: {
             requests: [
-                { id: 'req-2', name: 'דנה לוי', email: 'dana@example.com', desc: 'מחפשת קוד התנסות ל-Gemini Advanced כדי לבחון את ה-Context Window המורחב על קובצי דאטה גדולים.', time: 'לפני יום' }
+                { id: 'req-2', name: 'דנה לוי', email: 'dana@example.com', desc: 'מחפשת קוד התנסות ל-Gemini Advanced כדי לבחון את ה-Context Window המורחב.', time: 'לפני יום' }
             ],
             offers: [
                 { id: 'off-2', name: 'אלכס ק.', email: 'alex@example.com', link: 'https://gemini.google.com', quota: 1, desc: 'קוד אחד פנוי שקיבלתי ברכישת מכשיר הפיקסל החדש.', time: 'לפני 20 דקות' }
@@ -508,101 +487,35 @@
         }
     };
 
-    // Save current state back to localStorage
     function saveToStorage() {
         localStorage.setItem('dev_board_data_2026', JSON.stringify(boardData));
     }
 
-    // --- Tab Switching Logic ---
+    // Modern Tab Switching logic
     function switchPlatform(platform) {
         currentPlatform = platform;
         
-        // Update active classes UI
         document.getElementById('tab-claude').classList.toggle('active', platform === 'claude');
         document.getElementById('tab-gemini').classList.toggle('active', platform === 'gemini');
         
-        // Dynamic contextual title text updates
         if(platform === 'claude') {
             document.getElementById('mainTitle').innerText = 'בקשות והצעות - Claude Code Pro';
             document.getElementById('requestSectionTitle').innerText = 'מחפשים מנוי לקלוד';
             document.getElementById('offerSectionTitle').innerText = 'קודים זמינים לקלוד';
         } else {
             document.getElementById('mainTitle').innerText = 'בקשות והצעות - Gemini Pro';
-            document.getElementById('requestSectionTitle').innerText = 'מחפשים מנוי לג'מיני';
-            document.getElementById('offerSectionTitle').innerText = 'קודים זמינים לג'מיני';
+            document.getElementById('requestSectionTitle').innerText = 'מחפשים מנוי לג\'מיני';
+            document.getElementById('offerSectionTitle').innerText = 'קודים זמינים לג\'מיני';
         }
         
         renderBoard();
     }
 
-    // --- Form Handlers ---
-    function handleRequestSubmit(e) {
-        e.preventDefault();
-        const nameInput = document.getElementById('reqName');
-        const emailInput = document.getElementById('reqEmail');
-        const descInput = document.getElementById('reqDesc');
-
-        const newRequest = {
-            id: 'req-' + Date.now(),
-            name: nameInput.value,
-            email: emailInput.value,
-            desc: descInput.value,
-            time: 'ממש עכשיו'
-        };
-
-        boardData[currentPlatform].requests.unshift(newRequest);
-        saveToStorage();
-        renderBoard();
-        
-        // Reset forms cleanly
-        e.target.reset();
-    }
-
-    function handleOfferSubmit(e) {
-        e.preventDefault();
-        const nameInput = document.getElementById('offerName');
-        const emailInput = document.getElementById('offerEmail');
-        const linkInput = document.getElementById('offerLink');
-        const quotaInput = document.getElementById('offerQuota');
-        const descInput = document.getElementById('offerDesc');
-
-        const newOffer = {
-            id: 'off-' + Date.now(),
-            name: nameInput.value,
-            email: emailInput.value,
-            link: linkInput.value,
-            quota: parseInt(quotaInput.value),
-            desc: descInput.value,
-            time: 'ממש עכשיו'
-        };
-
-        boardData[currentPlatform].offers.unshift(newOffer);
-        saveToStorage();
-        renderBoard();
-        
-        e.target.reset();
-    }
-
-    // --- Quota Counter Operation ---
-    function handleUseCode(offerId, linkUrl) {
-        const platformOffers = boardData[currentPlatform].offers;
-        const offerIndex = platformOffers.findIndex(o => o.id === offerId);
-        
-        if (offerIndex !== -1 && platformOffers[offerIndex].quota > 0) {
-            platformOffers[offerIndex].quota--;
-            saveToStorage();
-            renderBoard();
-            
-            // Safe execution to open invitation in new context tab
-            window.open(linkUrl, '_blank');
-        }
-    }
-
-    // --- Render System ---
+    // Rendering Logic using data-attributes instead of inline JS strings
     function renderBoard() {
         const currentData = boardData[currentPlatform];
         
-        // Render Requests Column
+        // Render Requests
         const requestsList = document.getElementById('requestsList');
         requestsList.innerHTML = '';
         
@@ -628,7 +541,7 @@
             });
         }
 
-        // Render Offers Column
+        // Render Offers
         const offersList = document.getElementById('offersList');
         offersList.innerHTML = '';
         
@@ -648,9 +561,7 @@
                     </div>
                     ${descHTML}
                     <div class="link-action-container">
-                        <button class="btn-join" 
-                                ${isExpired ? 'disabled' : ''} 
-                                onclick="handleUseCode('${off.id}', '${escapeHTML(off.link)}')">
+                        <button class="btn-join" data-id="${off.id}" data-link="${escapeHTML(off.link)}" ${isExpired ? 'disabled' : ''}>
                             ${isExpired ? 'המכסה נוצלה' : 'השתמש בקוד ההזמנה'}
                         </button>
                         <span class="quota-badge ${isExpired ? 'quota-empty' : ''}">
@@ -668,14 +579,13 @@
         }
     }
 
-    // --- Helper Utility: Prevent XSS injection ---
     function escapeHTML(str) {
         return str.replace(/[&<>'"]/g, 
             tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
         );
     }
 
-    // --- Theme Control Engine ---
+    // Theme Switcher Engine
     function toggleTheme() {
         const body = document.body;
         const currentTheme = body.getAttribute('data-theme');
@@ -698,14 +608,74 @@
         }
     }
 
-    // --- Initial Boot System ---
+    // --- Modern Core Event Binding (Fixes click issues) ---
     window.addEventListener('DOMContentLoaded', () => {
-        // Theme recovery setup
+        // Recovery Theme Setup
         const savedTheme = localStorage.getItem('dev_board_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
         updateThemeUI(savedTheme);
-        
-        // Initial compilation render
+
+        // Bind Static Click Events via Javascript
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('tab-claude').addEventListener('click', () => switchPlatform('claude'));
+        document.getElementById('tab-gemini').addEventListener('click', () => switchPlatform('gemini'));
+
+        // Handle Form Submissions safely
+        document.getElementById('requestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newRequest = {
+                id: 'req-' + Date.now(),
+                name: document.getElementById('reqName').value,
+                email: document.getElementById('reqEmail').value,
+                desc: document.getElementById('reqDesc').value,
+                time: 'ממש עכשיו'
+            };
+            boardData[currentPlatform].requests.unshift(newRequest);
+            saveToStorage();
+            renderBoard();
+            e.target.reset();
+        });
+
+        document.getElementById('offerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newOffer = {
+                id: 'off-' + Date.now(),
+                name: document.getElementById('offerName').value,
+                email: document.getElementById('offerEmail').value,
+                link: document.getElementById('offerLink').value,
+                quota: parseInt(document.getElementById('offerQuota').value),
+                desc: document.getElementById('offerDesc').value,
+                time: 'ממש עכשיו'
+            };
+            boardData[currentPlatform].offers.unshift(newOffer);
+            saveToStorage();
+            renderBoard();
+            e.target.reset();
+        });
+
+        // Event Delegation for Dynamic "Use Code" buttons inside offers list
+        document.getElementById('offersList').addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-join');
+            if (!btn || btn.disabled) return;
+
+            const offerId = btn.dataset.id;
+            const linkUrl = btn.dataset.link;
+
+            // 1. Immediately fire window.open before changing DOM to bypass popup blockers
+            window.open(linkUrl, '_blank');
+
+            // 2. Update state inventory records
+            const platformOffers = boardData[currentPlatform].offers;
+            const offerIndex = platformOffers.findIndex(o => o.id === offerId);
+            
+            if (offerIndex !== -1 && platformOffers[offerIndex].quota > 0) {
+                platformOffers[offerIndex].quota--;
+                saveToStorage();
+                renderBoard();
+            }
+        });
+
+        // Trigger default compilation layout on load
         switchPlatform('claude');
     });
 </script>
