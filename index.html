@@ -278,6 +278,20 @@
             font-size: 1.1rem;
         }
 
+        .forum-link {
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: opacity 0.2s;
+        }
+
+        .forum-link:hover {
+            text-decoration: underline;
+            opacity: 0.85;
+        }
+
         .post-time {
             color: var(--text-light);
             font-size: 0.8rem;
@@ -410,16 +424,16 @@
             
             <form id="requestForm">
                 <div class="form-group">
-                    <label class="form-label" for="reqName">שם מלא / כינוי</label>
-                    <input type="text" id="reqName" class="form-control" placeholder="ישראל ישראלי" required>
+                    <label class="form-label" for="reqName">הניק שלכם בפורום מתמחים טופ (חובה)</label>
+                    <input type="text" id="reqName" class="form-control" placeholder="הקלידו ניק מדויק לקישור אוטומטי" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="reqEmail">כתובת אימייל (תישאר חסויה מהציבור)</label>
+                    <label class="form-label" for="reqEmail">כתובת אימייל (תישאר חסויה מהציבור - חובה)</label>
                     <input type="email" id="reqEmail" class="form-control" placeholder="yourname@example.com" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="reqDesc">פירוט הבקשה</label>
-                    <textarea id="reqDesc" class="form-control" placeholder="פרטו בקצרה למה אתם זקוקים לקוד (למשל: לבניית פרויקט גמר, האקאתון וכד')" required></textarea>
+                    <label class="form-label" for="reqDesc">פירוט הבקשה (חובה)</label>
+                    <textarea id="reqDesc" class="form-control" placeholder="פרטו למה אתם זקוקים לקוד..." required></textarea>
                 </div>
                 <button type="submit" class="btn-submit">פרסם בקשה ציבורית</button>
             </form>
@@ -436,24 +450,24 @@
             
             <form id="offerForm">
                 <div class="form-group">
-                    <label class="form-label" for="offerName">שם מעניק ההטבה</label>
-                    <input type="text" id="offerName" class="form-control" placeholder="שם מפרסם ההצעה" required>
+                    <label class="form-label" for="offerName">הניק שלכם בפורום מתמחים טופ (חובה)</label>
+                    <input type="text" id="offerName" class="form-control" placeholder="הקלידו ניק מדויק לקישור אוטומטי" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="offerEmail">אימייל ליצירת קשר (יישאר חסוי)</label>
+                    <label class="form-label" for="offerEmail">אימייל ליצירת קשר (יישאר חסוי - חובה)</label>
                     <input type="email" id="offerEmail" class="form-control" placeholder="contact@example.com" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="offerLink">קישור הזמנה / קוד הטבה (כולל http://)</label>
+                    <label class="form-label" for="offerLink">קישור הזמנה / קוד הטבה (חובה)</label>
                     <input type="url" id="offerLink" class="form-control" placeholder="https://..." required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="offerQuota">כמות שימושים / מלאי זמין</label>
+                    <label class="form-label" for="offerQuota">כמות שימושים / מלאי זמין (חובה)</label>
                     <input type="number" id="offerQuota" class="form-control" placeholder="1" min="1" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="offerDesc">הערות / תנאים מיוחדים (אופציונלי)</label>
-                    <textarea id="offerDesc" class="form-control" placeholder="לדוגמה: בתוקף למשך שבועיים בלבד..."></textarea>
+                    <label class="form-label" for="offerDesc">הערות / תנאים מיוחדים (חובה)</label>
+                    <textarea id="offerDesc" class="form-control" placeholder="הערות או תוקף הקוד..." required></textarea>
                 </div>
                 <button type="submit" class="btn-submit">פרסם הצעה לקהילה</button>
             </form>
@@ -467,22 +481,21 @@
 <script>
     let currentPlatform = 'claude';
 
-    // Load structure from localStorage or fallback defaults
     let boardData = JSON.parse(localStorage.getItem('dev_board_data_2026')) || {
         claude: {
             requests: [
-                { id: 'req-1', name: 'יוסי כהן', email: 'yossi@example.com', desc: 'צריך גישה דחופה ל-Claude Code לטובת מודול קוד מורכב לפרויקט סוף סמסטר.', time: 'לפני שעה' }
+                { id: 'req-1', name: 'שמואל', email: 'shmuel@example.com', desc: 'צריך גישה דחופה ל-Claude Code לטובת מודול קוד מורכב לפרויקט סוף סמסטר.', time: 'לפני שעה' }
             ],
             offers: [
-                { id: 'off-1', name: 'מיכל רז', email: 'michal@example.com', link: 'https://claude.ai', quota: 3, desc: 'נשארו לי 3 הזמנות מנוי Pro שקיבלתי מהעבודה, תהנו!', time: 'לפני שעתיים' }
+                { id: 'off-1', name: 'אליעזר', email: 'eliezer@example.com', link: 'https://claude.ai', quota: 3, desc: 'נשארו לי 3 הזמנות מנוי Pro שקיבלתי מהעבודה, תהנו!', time: 'לפני שעתיים' }
             ]
         },
         gemini: {
             requests: [
-                { id: 'req-2', name: 'דנה לוי', email: 'dana@example.com', desc: 'מחפשת קוד התנסות ל-Gemini Advanced כדי לבחון את ה-Context Window המורחב.', time: 'לפני יום' }
+                { id: 'req-2', name: 'משה_כהן', email: 'moshe@example.com', desc: 'מחפש קוד התנסות ל-Gemini Advanced כדי לבחון את ה-Context Window המורחב.', time: 'לפני יום' }
             ],
             offers: [
-                { id: 'off-2', name: 'אלכס ק.', email: 'alex@example.com', link: 'https://gemini.google.com', quota: 1, desc: 'קוד אחד פנוי שקיבלתי ברכישת מכשיר הפיקסל החדש.', time: 'לפני 20 דקות' }
+                { id: 'off-2', name: 'ישראל_ת', email: 'israel@example.com', link: 'https://gemini.google.com', quota: 1, desc: 'קוד אחד פנוי שקיבלתי ברכישת מכשיר הפיקסל החדש.', time: 'לפני 20 דקות' }
             ]
         }
     };
@@ -491,7 +504,6 @@
         localStorage.setItem('dev_board_data_2026', JSON.stringify(boardData));
     }
 
-    // Modern Tab Switching logic
     function switchPlatform(platform) {
         currentPlatform = platform;
         
@@ -511,7 +523,6 @@
         renderBoard();
     }
 
-    // Rendering Logic using data-attributes instead of inline JS strings
     function renderBoard() {
         const currentData = boardData[currentPlatform];
         
@@ -520,14 +531,18 @@
         requestsList.innerHTML = '';
         
         if(currentData.requests.length === 0) {
-            requestsList.innerHTML = '<div class="empty-state">אין בקשות כרגע בלוח זה. תהיו הראשונים לבקש!</div>';
+            requestsList.innerHTML = '<div class="empty-state">אין בקשות כרגע בלוח זה.</div>';
         } else {
             currentData.requests.forEach(req => {
                 const card = document.createElement('div');
                 card.className = 'post-card card-request';
                 card.innerHTML = `
                     <div class="post-header">
-                        <span class="post-author">${escapeHTML(req.name)}</span>
+                        <span class="post-author">
+                            <a href="https://mitmachim.top/user/${encodeURIComponent(req.name)}" target="_blank" class="forum-link" title="פרופיל במתמחים טופ">
+                                🔗 @${escapeHTML(req.name)}
+                            </a>
+                        </span>
                         <span class="post-time">${req.time}</span>
                     </div>
                     <p class="post-content">${escapeHTML(req.desc)}</p>
@@ -546,20 +561,23 @@
         offersList.innerHTML = '';
         
         if(currentData.offers.length === 0) {
-            offersList.innerHTML = '<div class="empty-state">אין קודים זמינים כרגע. נשמח אם תשתפו!</div>';
+            offersList.innerHTML = '<div class="empty-state">אין קודים זמינים כרגע.</div>';
         } else {
             currentData.offers.forEach(off => {
                 const isExpired = off.quota <= 0;
-                const descHTML = off.desc ? `<p class="post-content">${escapeHTML(off.desc)}</p>` : '';
                 
                 const card = document.createElement('div');
                 card.className = 'post-card card-offer';
                 card.innerHTML = `
                     <div class="post-header">
-                        <span class="post-author">${escapeHTML(off.name)}</span>
+                        <span class="post-author">
+                            <a href="https://mitmachim.top/user/${encodeURIComponent(off.name)}" target="_blank" class="forum-link" title="פרופיל במתמחים טופ">
+                                🔗 @${escapeHTML(off.name)}
+                            </a>
+                        </span>
                         <span class="post-time">${off.time}</span>
                     </div>
-                    ${descHTML}
+                    <p class="post-content">${escapeHTML(off.desc)}</p>
                     <div class="link-action-container">
                         <button class="btn-join" data-id="${off.id}" data-link="${escapeHTML(off.link)}" ${isExpired ? 'disabled' : ''}>
                             ${isExpired ? 'המכסה נוצלה' : 'השתמש בקוד ההזמנה'}
@@ -585,7 +603,6 @@
         );
     }
 
-    // Theme Switcher Engine
     function toggleTheme() {
         const body = document.body;
         const currentTheme = body.getAttribute('data-theme');
@@ -608,24 +625,20 @@
         }
     }
 
-    // --- Modern Core Event Binding (Fixes click issues) ---
     window.addEventListener('DOMContentLoaded', () => {
-        // Recovery Theme Setup
         const savedTheme = localStorage.getItem('dev_board_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
         updateThemeUI(savedTheme);
 
-        // Bind Static Click Events via Javascript
         document.getElementById('themeToggle').addEventListener('click', toggleTheme);
         document.getElementById('tab-claude').addEventListener('click', () => switchPlatform('claude'));
         document.getElementById('tab-gemini').addEventListener('click', () => switchPlatform('gemini'));
 
-        // Handle Form Submissions safely
         document.getElementById('requestForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const newRequest = {
                 id: 'req-' + Date.now(),
-                name: document.getElementById('reqName').value,
+                name: document.getElementById('reqName').value.trim(),
                 email: document.getElementById('reqEmail').value,
                 desc: document.getElementById('reqDesc').value,
                 time: 'ממש עכשיו'
@@ -640,7 +653,7 @@
             e.preventDefault();
             const newOffer = {
                 id: 'off-' + Date.now(),
-                name: document.getElementById('offerName').value,
+                name: document.getElementById('offerName').value.trim(),
                 email: document.getElementById('offerEmail').value,
                 link: document.getElementById('offerLink').value,
                 quota: parseInt(document.getElementById('offerQuota').value),
@@ -653,7 +666,6 @@
             e.target.reset();
         });
 
-        // Event Delegation for Dynamic "Use Code" buttons inside offers list
         document.getElementById('offersList').addEventListener('click', (e) => {
             const btn = e.target.closest('.btn-join');
             if (!btn || btn.disabled) return;
@@ -661,10 +673,8 @@
             const offerId = btn.dataset.id;
             const linkUrl = btn.dataset.link;
 
-            // 1. Immediately fire window.open before changing DOM to bypass popup blockers
             window.open(linkUrl, '_blank');
 
-            // 2. Update state inventory records
             const platformOffers = boardData[currentPlatform].offers;
             const offerIndex = platformOffers.findIndex(o => o.id === offerId);
             
@@ -675,7 +685,6 @@
             }
         });
 
-        // Trigger default compilation layout on load
         switchPlatform('claude');
     });
 </script>
