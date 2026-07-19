@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Pro - לוח בקשות והצעות</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --radius: 16px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .header p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* 2 Columns Layout */
+        .board-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .board-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .board-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        /* Forms Styling */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 2rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Cards Styling */
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .card-request::before { background-color: var(--secondary); }
+        .card-offer::before { background-color: var(--success); }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .post-author {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .post-time {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .post-content {
+            margin: 0 0 1.2rem 0;
+            color: #334155;
+            white-space: pre-wrap;
+            font-size: 1rem;
+        }
+
+        /* Offer Specific Styles */
+        .link-action-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .btn-join {
+            background-color: var(--success);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-join:hover:not(:disabled) {
+            background-color: #059669;
+        }
+
+        .btn-join:disabled, .btn-join.disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .quota-badge {
+            font-weight: bold;
+            color: var(--success);
+            font-size: 0.95rem;
+        }
+
+        .quota-empty {
+            color: var(--danger);
+        }
+
+        /* Footer / Contact */
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>בקשות והצעות להצטרפות - Claude Code Pro</h1>
+        <p>כאן תוכלו לבקש כרטיס אורח (Guest Pass) או לשתף את הקודים שלכם עם הקהילה</p>
+    </header>
+
+    <div class="board-grid">
+        
+        <!-- עמודת בקשות -->
+        <section class="board-section">
+            <h2 class="section-title">
+                <span>🙋‍♂️</span>
+                אני מחפש קוד
+            </h2>
+            
+            <form id="requestForm">
+                <div class="form-group">
+                    <input type="text" id="reqName" class="form-control" placeholder="שם מלא / כינוי" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="reqEmail" class="form-control" placeholder="אימייל אליו ישלחו את הקוד" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="reqDesc" class="form-control" placeholder="פרטו למה אתם צריכים את המנוי (לדוגמה: לפרויקט סיום בלימודים...)" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">פרסם בקשה</button>
+            </form>
+
+            <div class="posts-list" id="requestsList">
+                <!-- דוגמה לבקשה קיימת -->
+                <div class="post-card card-request">
+                    <div class="post-header">
+                        <span class="post-author">ישראל ישראלי</span>
+                        <span class="post-time">לפני שעה</span>
+                    </div>
+                    <p class="post-content">אשמח מאוד לקבל קוד הזמנה לשבוע ניסיון בשביל פיתוח אפליקציה דחופה. תודה לעוזרים!</p>
+                    <div class="post-footer">
+                        <a href="mailto:israel@example.com" class="contact-email">
+                            ✉️ israel@example.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- עמודת הצעות -->
+        <section class="board-section">
+            <h2 class="section-title">
+                <span>✨</span>
+                יש לי קוד לחלק
+            </h2>
+            
+            <form id="offerForm">
+                <div class="form-group">
+                    <input type="text" id="offerName" class="form-control" placeholder="שם מפרסם ההצעה" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="offerEmail" class="form-control" placeholder="אימייל לשאלות / יצירת קשר" required>
+                </div>
+                <div class="form-group">
+                    <input type="url" id="offerLink" class="form-control" placeholder="קישור הזמנה של קלוד (חובה החל מ-http://)" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="offerQuota" class="form-control" placeholder="לכמה אנשים הקישור הזה מספיק?" min="1" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="offerDesc" class="form-control" placeholder="הערות נוספות (אופציונלי)" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">פרסם הצעה</button>
+            </form>
+
+            <div class="posts-list" id="offersList">
+                <!-- הצעות יתווספו לכאן דינמית -->
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    // פונקציית עזר ליצירת מזהים
+    function generateId() {
+        return Math.random().toString(36).substr(2, 9);
+    }
+
+    // --- טיפול בטופס הצעות (ימין/שמאל) ---
+    document.getElementById('offerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('offerName').value;
+        const email = document.getElementById('offerEmail').value;
+        const desc = document.getElementById('offerDesc').value;
+        const link = document.getElementById('offerLink').value;
+        let quota = parseInt(document.getElementById('offerQuota').value);
+        const cardId = 'offer-' + generateId();
+
+        const card = document.createElement('div');
+        card.className = 'post-card card-offer';
+        card.id = cardId;
+
+        let descHTML = desc ? `<p class="post-content">${desc}</p>` : '';
+
+        card.innerHTML = `
+            <div class="post-header">
+                <span class="post-author">${name}</span>
+                <span class="post-time">ממש עכשיו</span>
+            </div>
+            ${descHTML}
+            <div class="link-action-container">
+                <button class="btn-join" onclick="handleJoinClick('${cardId}', '${link}')" id="btn-${cardId}">
+                    השתמש בקוד ההזמנה
+                </button>
+                <span class="quota-badge" id="quota-${cardId}">
+                    נותרו ${quota} שימושים
+                </span>
+            </div>
+            <div class="post-footer">
+                <a href="mailto:${email}" class="contact-email">
+                    ✉️ ${email}
+                </a>
+            </div>
+        `;
+
+        const list = document.getElementById('offersList');
+        list.insertBefore(card, list.firstChild);
+
+        document.getElementById(`btn-${cardId}`).dataset.quota = quota;
+        e.target.reset();
+    });
+
+    // --- טיפול בטופס בקשות ---
+    document.getElementById('requestForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('reqName').value;
+        const email = document.getElementById('reqEmail').value;
+        const desc = document.getElementById('reqDesc').value;
+
+        const card = document.createElement('div');
+        card.className = 'post-card card-request';
+
+        card.innerHTML = `
+            <div class="post-header">
+                <span class="post-author">${name}</span>
+                <span class="post-time">ממש עכשיו</span>
+            </div>
+            <p class="post-content">${desc}</p>
+            <div class="post-footer">
+                <a href="mailto:${email}" class="contact-email">
+                    ✉️ ${email}
+                </a>
+            </div>
+        `;
+
+        const list = document.getElementById('requestsList');
+        list.insertBefore(card, list.firstChild);
+        e.target.reset();
+    });
+
+    // --- לוגיקת המכסה בלחיצה על קישור ---
+    function handleJoinClick(cardId, linkUrl) {
+        const btn = document.getElementById(`btn-${cardId}`);
+        const quotaDisplay = document.getElementById(`quota-${cardId}`);
+        let currentQuota = parseInt(btn.dataset.quota);
+
+        if (currentQuota > 0) {
+            currentQuota--;
+            btn.dataset.quota = currentQuota;
+            
+            // עדכון חזותי
+            quotaDisplay.innerHTML = `נותרו ${currentQuota} שימושים`;
+            
+            // פתיחת הקישור של קלוד
+            window.open(linkUrl, '_blank');
+
+            // נעילה אם נגמר
+            if (currentQuota === 0) {
+                btn.classList.add('disabled');
+                btn.disabled = true;
+                btn.innerText = 'המכסה נוצלה במלואה';
+                quotaDisplay.classList.add('quota-empty');
+                quotaDisplay.innerText = 'אזל במלאי';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
